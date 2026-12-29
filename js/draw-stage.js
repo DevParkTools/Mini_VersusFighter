@@ -11,6 +11,14 @@ A('현관',['#ffe4d2','#ffd2b8','#ffbe9c'],['#fff','#fff'],'#fff','#fff','#fff',
 A('옥상',['#2b3a78','#4a5cae','#8f86d8'],['#fff','#fff'],'#fff','#fff','#fff',['#6fae7a','#569462','#3f7a4c'],'rgba(255,255,255,','rgba(60,30,20,0.16)','rgba(60,30,20,0.10)','rgba(255,250,220,','bld','');
 A('형 방',['#d2f0ff','#b4e2f8','#94d0ee'],['#fff','#fff'],'#fff','#fff','#fff',['#8a7ac8','#7464b0','#5c4e94'],'rgba(255,255,255,','rgba(60,30,20,0.16)','rgba(60,30,20,0.10)','rgba(255,250,220,','bld','');
 })();
+STG[3].air=['#4fa8ee','#d8f0ff','#ffffff','#9ab8dc'];STG[3].airSun='#fff4c8';
+STG[6].air=['#1c2a66','#8f86d8','#b8b4ee','#4a4a96'];STG[6].airSun='#d8e0ff';
+const AIR=new Map();
+function stageAir(T){
+let a=AIR.get(T);
+if(!a||a.r!==W/HOR){const q=a||[];q.r=W/HOR;q[0]=DPGfx.sky({top:T.air[0],low:T.air[1],sun:T.airSun,x:0.72,y:0.34,mie:0.5,aspect:q.r});if(a)return a;a=[q[0],DPGfx.cloud(5,T.air[2],T.air[3]),DPGfx.cloud(12,T.air[2],T.air[3])];a.r=q.r;AIR.set(T,a);}
+return a;
+}
 const WXP=[];
 (function(){let q=777;const r=()=>{q=(q*16807)%2147483647;return q/2147483647;};for(let i=0;i<64;i++)WXP.push([r(),r(),0.4+r()*0.9,1+r()*2.4,r()*6.28]);})();
 function drawWX(T){
@@ -55,10 +63,14 @@ g.addColorStop(0,T.r0);g.addColorStop(1,T.r1);
 function drawStageBG(cx,z){
 const so=HOR-330,T=STG[curStage];
 stageGrads(T);
-ctx.fillStyle=SGR.sky;ctx.fillRect(0,0,W,HOR+2);
+const air=T.air&&DPGfx.on?stageAir(T):null;
+if(air)ctx.drawImage(air[0],0,0,W,HOR+2);
+else{ctx.fillStyle=SGR.sky;ctx.fillRect(0,0,W,HOR+2);}
 const sx=W/2-(cx-800)*0.05,B=stageImgs(curStage);
 ctx.drawImage(B[0],sx-180,(T.pl?240:245)+so-120,360,240);
+if(air)for(let i=0;i<3;i++){const cw=300+i*70;ctx.drawImage(air[1+i%2],(((i*330+tick*(0.12+i*0.05)-(cx-800)*0.08)%(W+cw))+W+cw)%(W+cw)-cw,HOR*(0.2+i*0.15),cw,cw*0.5);}
 for(let li=0;li<2;li++)ctx.drawImage(B[li+1],-200-(cx-800)*(li?0.34:0.16),HOR+4-344,1400,344);
+if(air)DPGfx.flare(ctx,W*0.72,HOR*0.34,W/2,HOR*0.62,60,0.55,T.airSun);
 ctx.fillStyle=SGR.floor;ctx.fillRect(0,HOR,W,H-HOR);
 ctx.drawImage(B[3],-220-(cx-800)*0.35,HOR,1400,H-HOR);
 ctx.fillStyle=SGR.line;ctx.fillRect(0,HOR-6,W,20);

@@ -16,6 +16,10 @@ if(G.showBox)drawBoxes(f0,f1);
 f0.x=ox0;f0.h=oh0;f1.x=ox1;f1.h=oh1;
 for(let i=0;i<G.projs.length;i++)G.projs[i].x=pxs[i];
 ctx.restore();
+if(DPGfx.on){
+const bk=G.sflash>0?Math.min(1,G.sflash/20):G.phase==='ko'&&G.pt<30?1-G.pt/30:0;
+if(bk>0)DPGfx.radial(ctx,(W/2+((f0.x+f1.x)/2-ccx)*ccz)*S,(GY-90*ccz)*S,bk);
+}
 drawHUD();
 if(G.sflash>0)drawSuper();
 if(G.tut)drawTutHUD();else if(G.train)drawTrainHUD();
@@ -30,6 +34,7 @@ const first=a.state==='atk'?b:a,second=first===a?b:a;
 ctx.save();ctx.globalAlpha=0.16;ctx.scale(1,-1);drawFighter(first,true);drawFighter(second,true);ctx.restore();
 ctx.save();ctx.globalCompositeOperation='lighter';drawAura(a);drawAura(b);ctx.restore();
 drawFighter(first,false);drawFighter(second,false);
+if(DPGfx.on)for(let i=0;i<2;i++){const f=fs[i],sp=f.move&&f.move.sp;RIBS[i].draw(ctx,sp?22:14,f.ch.col.glow,sp?0.8:0.6,'#ffffff');}
 for(let i=0;i<2;i++){
 const f=fs[i];
 if(f.state==='atk'&&f.move&&f.move.box&&f.t>=f.move.su&&f.t<f.move.su+f.move.ac){

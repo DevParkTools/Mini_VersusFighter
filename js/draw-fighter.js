@@ -116,11 +116,21 @@ let m=Math.max(J.lf[3],J.lf[5],J.lb[3],J.lb[5])+9*bk;
 m=Math.max(m,J.sh[1]+16*bk,J.hd[1]+20,J.af[3]+8*bk,J.af[5]+9*bk,J.ab[3]+8*bk,J.ab[5]+9*bk,12*bk);
 return m;
 }
+const RIBS=[new DPGfx.Ribbon(10),new DPGfx.Ribbon(10)],KICKS={kick:1,sweep:1,jkick:1,dashkick:1,flip:1};
+function trackLimb(f,drop){
+const i=G.f[0]===f?0:G.f[1]===f?1:-1;
+if(i<0)return;
+const r=RIBS[i],m=f.move;
+if(f.state!=='atk'||!m||f.t>m.su+m.ac+3){r.fade();r.fade();return;}
+const q=KICKS[m.pose]?J.lf:J.af;
+r.push(f.x+f.face*q[4],q[5]-f.h-drop);
+}
 function drawFighter(f,refl){
 const p=POSE_T;
 poseFor(f,p);
 smoothPose(f,p);
 const drop=solve(p);
+if(!refl&&G&&G.f)trackLimb(f,drop);
 ctx.save();
 let jx=0;
 if(G.hitstop>0&&(f.state==='hit'||f.state==='knock'||f.state==='block'))jx=(Math.random()-0.5)*5;
