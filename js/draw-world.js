@@ -5,7 +5,7 @@ const cam=G.cam,ccx=lerpI(cam.px,cam.x),ccz=lerpI(cam.pz,cam.z);
 drawStageBG(ccx,ccz);
 if(G.sflash>0)dimmer(0.6);
 ctx.save();
-const sh=opt.shake?G.shake:0,sx=sh>0?(sndRand()-0.5)*sh:0,sy=sh>0?(sndRand()-0.5)*sh:0;
+const sh=opt.shake?G.shake*0.4:0,sx=sh>0?(sndRand()-0.5)*sh:0,sy=sh>0?(sndRand()-0.5)*sh:0;
 ctx.translate(W/2+sx,GY+sy);ctx.scale(ccz,ccz);ctx.translate(-ccx,0);
 const f0=G.f[0],f1=G.f[1],ox0=f0.x,oh0=f0.h,ox1=f1.x,oh1=f1.h;
 f0.x=lerpI(f0.px,ox0);f0.h=lerpI(f0.ph,oh0);f1.x=lerpI(f1.px,ox1);f1.h=lerpI(f1.ph,oh1);
@@ -16,10 +16,6 @@ if(G.showBox)drawBoxes(f0,f1);
 f0.x=ox0;f0.h=oh0;f1.x=ox1;f1.h=oh1;
 for(let i=0;i<G.projs.length;i++)G.projs[i].x=pxs[i];
 ctx.restore();
-if(DPGfx.on){
-const bk=G.sflash>0?Math.min(1,G.sflash/20):G.phase==='ko'&&G.pt<30?1-G.pt/30:0;
-if(bk>0)DPGfx.radial(ctx,(W/2+((f0.x+f1.x)/2-ccx)*ccz)*S,(GY-90*ccz)*S,bk);
-}
 drawHUD();
 if(G.sflash>0)drawSuper();
 if(G.tut)drawTutHUD();else if(G.train)drawTrainHUD();

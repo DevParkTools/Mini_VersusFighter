@@ -102,12 +102,6 @@ txt('일시정지(ESC)에서 더미 · 히트박스 · 게이지 설정',W/2,POR
 }
 function drawSuper(){
 const k=G.sflash/34,cy=PORT?GY-150:240,ch=G.sch,gl=ch?ch.col.glow:'#ffd54a',R=G.sside>0;
-ctx.save();
-ctx.globalCompositeOperation='lighter';
-ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=3;ctx.beginPath();
-for(let i=0;i<22;i++){const an=i*TAU/22+tick*0.02,r1=140+(i%3)*30,r2=r1+300+(i%4)*60;ctx.moveTo(W/2+Math.cos(an)*r1,cy+10+Math.sin(an)*r1*0.6);ctx.lineTo(W/2+Math.cos(an)*r2,cy+10+Math.sin(an)*r2*0.6);}
-ctx.stroke();
-ctx.restore();
 const g=ctx.createLinearGradient(0,0,W,0);
 g.addColorStop(0,gl+'00');g.addColorStop(0.5,gl+'d9');g.addColorStop(1,gl+'00');
 ctx.fillStyle=g;ctx.fillRect(0,cy-44,W,86);
