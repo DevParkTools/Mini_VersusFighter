@@ -1,6 +1,6 @@
 'use strict';
 const G={round:1,timer:60,tf:0,phase:'intro',pt:0,hitstop:0,shake:0,slow:0,sflash:0,sname:'',sch:null,sside:1,train:false,two:false,tut:false,tag:false,need:2,tm:[null,null],bench:[null,null],swapCd:[0,0],survNext:false,stage:0,showBox:false,trainSp:false,noHit:0,tDmg:0,tHits:0,tShow:0,f:[null,null],projs:[],parts:[],fx:[],combo:{n:0,side:0,t:0},wins:[0,0],win:-1,msg:'',cam:{x:800,z:1.1}};
-let alp=0,titleStg=(Math.random()*8)|0,aiLv=1,showVs=false,showRec=false,rstArm=0,ST=null,scene='title',mode='vs',dummyMode=0,dummyCi=1,paused=false,showHelp=false,showSet=false,sel2=1,selStep=0,curStage=0,foc=0,diffIdx=1,sel=0,btns=[],navN=0,tick=0;
+let alp=0,titleStg=(Math.random()*8)|0,aiLv=1,showVs=false,showRec=false,rstArm=0,ST=null,scene='title',mode='vs',dummyMode=0,dummyCi=1,paused=false,showHelp=false,sel2=1,selStep=0,curStage=0,foc=0,diffIdx=1,sel=0,btns=[],navN=0,tick=0;
 try{const d=localStorage.getItem('nb_diff'),s=localStorage.getItem('nb_sel');if(d!==null)diffIdx=clamp(+d|0,0,2);if(s!==null)sel=clamp(+s|0,0,NCH-1);}catch(e){}
 const save=()=>{try{localStorage.setItem('nb_diff',diffIdx);localStorage.setItem('nb_sel',sel);localStorage.setItem('nb_opt',JSON.stringify(opt));}catch(e){}};
 const SV0=()=>({w:0,l:0,pl:0,tf:0,mc:0,pf:0,sb:0,tw:0,tl:0,cw:new Array(NCH).fill(0),cl:new Array(NCH).fill(0),st:new Array(NCH).fill(0),rk:new Array(NCH).fill(9)});

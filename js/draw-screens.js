@@ -44,23 +44,6 @@ drawBtn(bx0+(bw3+gp),by,bw3,52,'세이브 불러오기',importSV,{size:16});
 drawBtn(bx0+(bw3+gp)*2,by,bw3,52,rl,dis,{size:15});
 drawBtn(bx0+(bw3+gp)*3,by,bw3,52,'닫기',()=>{showRec=false;foc=0;},{size:20});
 }
-function drawSet(){
-dimmer(0.75);
-const bw=PORT?340:380,bh=PORT?52:46,st=PORT?62:56,bx=(W-bw)/2;
-const rn=DPRotate.can?1:0;
-const y0=PORT?Math.round((H-(6+rn)*st)/2)+24:106-rn*22;
-txt('설정',W/2,y0-(PORT?44:40),PORT?34:36,'#fff',null,8,'#2b1d1a');
-const tg=k=>{opt[k]=opt[k]?0:1;applyOpt();save();};
-const cy=(k,d)=>{opt[k]=(opt[k]+d+(k==='ps'?4:3))%(k==='ps'?4:3);applyOpt();save();};
-const vs=typeof navigator.vibrate==='function'?(opt.vib?'ON':'OFF'):'미지원';
-drawBtn(bx,y0,bw,bh,'배경음악  '+(opt.bgm?'ON':'OFF'),()=>{tg('bgm');},{size:22,lr:()=>{tg('bgm');}});
-drawBtn(bx,y0+st,bw,bh,'효과음  '+(opt.sfx?'ON':'OFF'),()=>{tg('sfx');},{size:22,lr:()=>{tg('sfx');}});
-drawBtn(bx,y0+st*2,bw,bh,'진동  '+vs,()=>{tg('vib');},{size:22,lr:()=>{tg('vib');}});
-drawBtn(bx,y0+st*3,bw,bh,'버튼 크기  ◀ '+PSN[opt.ps]+' ▶',()=>{cy('ps',1);},{size:22,lr:d=>{cy('ps',d);}});
-drawBtn(bx,y0+st*4,bw,bh,'버튼 투명도  ◀ '+PAN[opt.pa]+' ▶',()=>{cy('pa',1);},{size:22,lr:d=>{cy('pa',d);}});
-if(rn)drawBtn(bx,y0+st*5,bw,bh,'화면 회전  '+(DPRotate.on?'ON':'OFF'),DPRotate.toggle,{size:22,lr:DPRotate.toggle});
-drawBtn(bx,y0+st*(5+rn),bw,bh,'닫기',()=>{showSet=false;foc=0;},{size:22});
-}
 function drawHelp(){
 dimmer(0.8);
 const L=[
@@ -206,7 +189,6 @@ drawBtn(24,24,110,40,'◀ 뒤로',backSel,{size:18});
 }
 function drawPauseUI(){
 dimmer(0.6);
-if(showSet){drawSet();return;}
 if(G.train&&!G.tut){
 const bw=PORT?340:300,bh=PORT?50:52,st=PORT?58:64;
 const lx=PORT?(W-bw)/2:W/2-310,rx=PORT?lx:W/2+10;
@@ -219,7 +201,7 @@ drawBtn(lx,y0+st*2,bw,bh,'더미  '+DUMMY[dummyMode],()=>{cyc(1);},{size:22,lr:c
 drawBtn(lx,y0+st*3,bw,bh,'더미 캐릭터  '+CHARS[dummyCi].name,()=>{dummyCi=(dummyCi+1)%NCH;G.f[1]=mkF(dummyCi,false);resetF(G.f[1],950,-1);G.projs.length=0;},{size:22});
 drawBtn(rx,ry,bw,bh,'히트박스  '+(G.showBox?'ON':'OFF'),()=>{G.showBox=!G.showBox;},{size:22});
 drawBtn(rx,ry+st,bw,bh,'게이지  '+(G.trainSp?'무한':'일반'),()=>{G.trainSp=!G.trainSp;},{size:22});
-drawBtn(rx,ry+st*2,bw,bh,'설정',()=>{showSet=true;foc=0;},{size:22});
+drawBtn(rx,ry+st*2,bw,bh,'설정',()=>{DPSettings.open();},{size:22});
 drawBtn(rx,ry+st*3,bw,bh,'캐릭터 선택',()=>{setScene('select');},{size:22});
 drawBtn(rx,ry+st*4,bw,bh,'타이틀로',()=>{setScene('title');},{size:22});
 return;
@@ -230,7 +212,7 @@ txt('난이도  '+DIFFS[aiLv].n,W/2,PORT?Math.round(H*0.28)+46:176,16,'#ffe9c9',
 const bx=W/2-150;
 drawBtn(bx,by,300,54,'계속하기',()=>{togglePause();},{size:24});
 drawBtn(bx,by+66,300,54,'다시 시작',()=>{startMatch();},{size:24});
-drawBtn(bx,by+132,300,54,'설정',()=>{showSet=true;foc=0;},{size:24});
+drawBtn(bx,by+132,300,54,'설정',()=>{DPSettings.open();},{size:24});
 drawBtn(bx,by+198,300,54,'타이틀로',()=>{setScene('title');},{size:24});
 }
 function drawStoryOver(){

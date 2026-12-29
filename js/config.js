@@ -9,7 +9,7 @@ const TAU=Math.PI*2;
 let S=1;
 function resize(){
 const r=cv.getBoundingClientRect();
-const dpr=Math.min(window.devicePixelRatio||1,2);
+const dpr=DPQuality.ratio;
 if(!(r.width>1&&r.height>1))return;
 PORT=r.width<r.height*1.6;
 if(PORT){W=540;H=Math.round(540*r.height/r.width);GY=scene==='fight'?H-90:Math.round(H*0.58);HOR=GY-120;}
@@ -21,11 +21,12 @@ S=cv.width/W;
 let isTouch=false;
 if('ontouchstart' in window||(navigator.maxTouchPoints||0)>0){document.documentElement.classList.add('touch');isTouch=true;}
 
-const PSC=[0.7,0.85,1,1.2],PAL=[1,0.8,0.55],PSN=['아주 작게','작게','보통','크게'],PAN=['진하게','보통','옅게'];
-const opt={bgm:1,sfx:1,vib:1,ps:1,pa:1,stg:0,tut:0};
+const PSC=[0.7,0.85,1,1.2],PAL=[1,0.8,0.55];
+const opt={bgm:1,sfx:1,mute:0,vib:1,ps:1,pa:1,left:0,shake:1,stg:0,tut:0};
 try{const o=JSON.parse(localStorage.getItem('nb_opt')||'null');if(o)for(const k in opt)if(typeof o[k]==='number')opt[k]=o[k];}catch(e){}
 function applyOpt(){
 const st=document.documentElement.style;
 st.setProperty('--ps',PSC[opt.ps]||1);st.setProperty('--pa',PAL[opt.pa]||1);
+document.documentElement.classList.toggle('left',opt.left>0);
 }
 function vib(ms){if(opt.vib&&typeof navigator.vibrate==='function')navigator.vibrate(ms);}

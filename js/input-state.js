@@ -2,9 +2,9 @@
 const NCH=8;
 const CSC=[1,0.9,0.8,0.7,0.6,0.5];
 const DIFFS=[
-{n:'쉬움',react:26,block:0.25,aa:0.35,chain:0.2,aggr:0.45},
-{n:'보통',react:16,block:0.5,aa:0.55,chain:0.4,aggr:0.65},
-{n:'어려움',react:8,block:0.78,aa:0.8,chain:0.65,aggr:0.85}
+{n:'쉬움',react:30,block:0.18,aa:0.25,chain:0.15,aggr:0.38},
+{n:'보통',react:20,block:0.38,aa:0.45,chain:0.35,aggr:0.58},
+{n:'어려움',react:13,block:0.62,aa:0.7,chain:0.6,aggr:0.78}
 ];
 
 const keys={},tch={l:false,r:false,u:false,d:false},buf={p:0,k:0,s1:0,s2:0,t:0,u:0,d:0,w:0},buf2={p:0,k:0,s1:0,s2:0,t:0,u:0,d:0};

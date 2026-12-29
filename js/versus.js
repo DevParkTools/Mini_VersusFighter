@@ -1,10 +1,4 @@
-let vsQuitAt=0;
-function vsQuit(){
- const n=Date.now();
- if(n-vsQuitAt<2500){mp.leave();return;}
- vsQuitAt=n;
- mp.toast('한 번 더 누르면 대전을 그만둡니다');
-}
+function vsQuit(){DPSettings.open('game');}
 
 let VS=null,vsMe=0,vsStage=0,vsRun=false,vsMode='net',vsSel=0,vsHit=0,vsTheir=-1,vsPick=[0,1];
 const VSB=['p','k','s1','s2','t','u','d'],vsHeld=[0,0];
@@ -100,4 +94,4 @@ onStart(m){vsRun=true;tick=0;if(m.mode!=='ai')Lock.start();},
 onEnd(){vsRun=false;Lock.stop();for(const k in keys)keys[k]=false;},
 onExit(){VS=null;vsTheir=-1;Lock.stop();setScene('title');}
 });
-DPRotate.button({css:'left:10px;top:10px',when:()=>scene==='title'&&!showSet&&!mp.busy});
+DPRotate.button({css:'left:10px;top:10px',when:()=>scene==='title'&&!showRec&&!mp.busy&&!DPSettings.isOpen});

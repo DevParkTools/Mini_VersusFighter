@@ -6,18 +6,19 @@ if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();bgmG=ac.cre
 if(ac&&ac.state==='suspended')ac.resume();
 }
 function tone(f1,f2,dur,type,vol,at,dest){
-if(!ac||(!dest&&!opt.sfx))return;
+if(!ac||(!dest&&(opt.mute||opt.sfx<=0)))return;
+if(!dest)vol*=opt.sfx;
 const t=at||ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
 o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,f2),t+dur);
 g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
 o.connect(g);g.connect(dest||ac.destination);o.start(t);o.stop(t+dur);
 }
 function noise(dur,vol,fq){
-if(!ac||!opt.sfx)return;
+if(!ac||opt.mute||opt.sfx<=0)return;
 const n=Math.floor(ac.sampleRate*dur),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
 for(let i=0;i<n;i++)d[i]=(sndRand()*2-1)*(1-i/n);
 const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();
-s.buffer=b;fl.type='lowpass';fl.frequency.value=fq;g.gain.value=vol;
+s.buffer=b;fl.type='lowpass';fl.frequency.value=fq;g.gain.value=vol*opt.sfx;
 s.connect(fl);fl.connect(g);g.connect(ac.destination);s.start();
 }
 function bnoise(at,dur,vol,fq,type){
@@ -73,9 +74,9 @@ if(l>=0){const f=MH(c[0]+12+l);tone(f,f,0.14,'square',0.055,t,bgmG);}
 function bgmTick(){
 if(!ac||!bgmG)return;
 const now=ac.currentTime,want=scene==='fight'?'f':'m';
-const vol=opt.bgm?(scene==='fight'&&paused?0.2:0.5):0;
+const vol=opt.mute?0:opt.bgm*(scene==='fight'&&paused?0.2:0.5);
 if(BG.vol!==vol){BG.vol=vol;bgmG.gain.setTargetAtTime(vol,now,0.12);}
-if(!opt.bgm)return;
+if(vol<=0)return;
 if(BG.tr!==want||BG.nx<now-0.5){BG.tr=want;BG.st=0;BG.nx=now+0.06;}
 const sd=want==='f'?0.1013:0.15625;
 while(BG.nx<now+0.2){bgmStep(want,BG.st,BG.nx);BG.st=(BG.st+1)&63;BG.nx+=sd;}

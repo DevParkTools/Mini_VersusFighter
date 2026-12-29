@@ -40,37 +40,34 @@ for(let i=0;i<WXP.length;i+=2){const p=WXP[i];const x=(((p[0]*W+Math.sin(tick*0.
 }
 ctx.restore();
 }
-const STARS=[];
-(function(){
-let s=12345;
-const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};
-for(let i=0;i<50;i++)STARS.push([r()*W,r()*220,r()*1.6+0.4]);
-})();
-function drawStageBG(cx,z){
-const so=HOR-330,ky=HOR/330,T=STG[curStage];
-let g=ctx.createLinearGradient(0,0,0,HOR);
+const SGR={s:-1,h:0,r:0,g:0,sky:null,floor:null,line:null,spot:null};
+function stageGrads(T){
+if(SGR.s===curStage&&SGR.h===H&&SGR.r===HOR&&SGR.g===GY)return;
+SGR.s=curStage;SGR.h=H;SGR.r=HOR;SGR.g=GY;
+let g=SGR.sky=ctx.createLinearGradient(0,0,0,HOR);
 g.addColorStop(0,T.sky[0]);g.addColorStop(0.55,T.sky[1]);g.addColorStop(1,T.sky[2]);
-ctx.fillStyle=g;ctx.fillRect(0,0,W,HOR+2);
-ctx.fillStyle='#fff';
-for(let i=0;i<STARS.length;i++){const s=STARS[i];ctx.globalAlpha=0;ctx.fillRect(s[0],s[1]*ky,s[2],s[2]);}
-ctx.globalAlpha=1;
-const sx=W/2-(cx-800)*0.05,B=BGI[curStage];
+g=SGR.floor=ctx.createLinearGradient(0,HOR,0,H);
+g.addColorStop(0,T.fl[0]);g.addColorStop(0.35,T.fl[1]);g.addColorStop(1,T.fl[2]);
+g=SGR.line=ctx.createLinearGradient(0,HOR-6,0,HOR+14);g.addColorStop(0,T.g0);g.addColorStop(0.5,T.g1);g.addColorStop(1,T.g0);
+g=SGR.spot=ctx.createRadialGradient(W/2,GY,20,W/2,GY,360);
+g.addColorStop(0,T.r0);g.addColorStop(1,T.r1);
+}
+function drawStageBG(cx,z){
+const so=HOR-330,T=STG[curStage];
+stageGrads(T);
+ctx.fillStyle=SGR.sky;ctx.fillRect(0,0,W,HOR+2);
+const sx=W/2-(cx-800)*0.05,B=stageImgs(curStage);
 ctx.drawImage(B[0],sx-180,(T.pl?240:245)+so-120,360,240);
 for(let li=0;li<2;li++)ctx.drawImage(B[li+1],-200-(cx-800)*(li?0.34:0.16),HOR+4-344,1400,344);
-g=ctx.createLinearGradient(0,HOR,0,H);
-g.addColorStop(0,T.fl[0]);g.addColorStop(0.35,T.fl[1]);g.addColorStop(1,T.fl[2]);
-ctx.fillStyle=g;ctx.fillRect(0,HOR,W,H-HOR);
+ctx.fillStyle=SGR.floor;ctx.fillRect(0,HOR,W,H-HOR);
 ctx.drawImage(B[3],-220-(cx-800)*0.35,HOR,1400,H-HOR);
-g=ctx.createLinearGradient(0,HOR-6,0,HOR+14);g.addColorStop(0,T.g0);g.addColorStop(0.5,T.g1);g.addColorStop(1,T.g0);
-ctx.fillStyle=g;ctx.fillRect(0,HOR-6,W,20);
+ctx.fillStyle=SGR.line;ctx.fillRect(0,HOR-6,W,20);
 ctx.strokeStyle=T.gv;ctx.lineWidth=1.5;ctx.beginPath();
 for(let wx=-400;wx<=2000;wx+=100){ctx.moveTo(W/2+(wx-cx)*z*0.03,HOR);ctx.lineTo(W/2+(wx-cx)*z*1.75,H);}
 ctx.stroke();
 ctx.strokeStyle=T.gh;ctx.beginPath();
 for(let j=1;j<=9;j++){const y=HOR+(H-HOR)*Math.pow(j/9,1.8);ctx.moveTo(0,y);ctx.lineTo(W,y);}
 ctx.stroke();
-g=ctx.createRadialGradient(W/2,GY,20,W/2,GY,360);
-g.addColorStop(0,T.r0);g.addColorStop(1,T.r1);
-ctx.fillStyle=g;ctx.fillRect(0,HOR,W,H-HOR);
+ctx.fillStyle=SGR.spot;ctx.fillRect(0,HOR,W,H-HOR);
 drawWX(T);
 }

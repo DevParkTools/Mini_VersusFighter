@@ -15,8 +15,7 @@ ctx.save();ctx.globalAlpha=0.16;ctx.scale(1,-1);drawFighter(DEMOS[0],true);drawF
 drawFighter(DEMOS[0],false);drawFighter(DEMOS[1],false);
 ctx.restore();
 ctx.drawImage(TTL,PORT?W/2-W*0.47:W/2-218,(PORT?Math.max(10,ty-70):4)+Math.sin(tick*0.05)*3,PORT?W*0.94:436,PORT?W*0.94*0.47:205);
-if(showSet||showVs||showRec)dimmer(0.45);
-if(showSet){drawSet();return;}
+if(showVs||showRec)dimmer(0.45);
 if(showVs){drawVs();return;}
 if(showRec){drawRec();return;}
 {
@@ -29,7 +28,7 @@ drawBtn(lx,y0+st,bw,bh,'연습 모드',()=>{mode='train';setScene('select');},{s
 drawBtn(rx,y0+st,bw,bh,opt.tut?'튜토리얼':'튜토리얼 ★',()=>{mode='tut';startMatch();},{size:24,sub:'기본 조작 익히기'});
 if(!opt.tut&&((tick>>4)&1)){ctx.save();poly([rx+12,y0+st,rx+bw,y0+st,rx+bw-12,y0+st+bh,rx,y0+st+bh]);ctx.lineWidth=4;ctx.strokeStyle='#ffd54a';ctx.stroke();ctx.restore();}
 drawBtn(lx,y0+st*2,bw,bh,'조작법',()=>{showHelp=true;},{size:24});
-drawBtn(rx,y0+st*2,bw,bh,'설정',()=>{showSet=true;foc=0;},{size:24});
+drawBtn(rx,y0+st*2,bw,bh,'설정',()=>{DPSettings.open();},{size:24});
 drawBtn(lx,y0+st*3,bw,bh,'친구와 쟁탈전',()=>{mode='net';setScene('select');},{size:24,sub:'친구 코드 · 무작위 · AI'});
 drawBtn(rx,y0+st*3,bw,bh,'기록 · 저장',()=>{showRec=true;foc=0;},{size:22,sub:'전적 · 세이브 파일'});
 if((tick>>5)&1)txt('PRESS  ENTER  /  TOUCH',W/2,PORT?H-14:520,16,'#fff',null,4,'#2b1d1a');

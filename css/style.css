@@ -43,3 +43,10 @@ html:not(.touch) #app.fight #screen{height:100%}
 #stick{bottom:min(6vh,50px)}
 #btns{bottom:min(6vh,50px)}
 }
+
+#stick::before{content:"";position:absolute;inset:-22%;border-radius:50%}
+.b::after{content:"";position:absolute;inset:-7%;border-radius:50%}
+.b{position:relative}
+.left #stick{left:auto;right:max(3vw,env(safe-area-inset-right))}
+.left #btns{right:auto;left:max(3vw,env(safe-area-inset-left))}
+@media (orientation:landscape),(min-aspect-ratio:76/100){.left .b[data-k=t],.left .b[data-k=u],.left .b[data-k=d],.left .b[data-k=w]{left:106%}}
