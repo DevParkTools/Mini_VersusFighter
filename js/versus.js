@@ -100,3 +100,4 @@ onStart(m){vsRun=true;tick=0;if(m.mode!=='ai')Lock.start();},
 onEnd(){vsRun=false;Lock.stop();for(const k in keys)keys[k]=false;},
 onExit(){VS=null;vsTheir=-1;Lock.stop();setScene('title');}
 });
+DPRotate.button({css:'left:10px;top:10px',when:()=>scene==='title'&&!showSet&&!mp.busy});

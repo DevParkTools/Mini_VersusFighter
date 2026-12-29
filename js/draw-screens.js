@@ -47,7 +47,8 @@ drawBtn(bx0+(bw3+gp)*3,by,bw3,52,'닫기',()=>{showRec=false;foc=0;},{size:20});
 function drawSet(){
 dimmer(0.75);
 const bw=PORT?340:380,bh=PORT?52:46,st=PORT?62:56,bx=(W-bw)/2;
-const y0=PORT?Math.round((H-6*st)/2)+24:106;
+const rn=DPRotate.can?1:0;
+const y0=PORT?Math.round((H-(6+rn)*st)/2)+24:106-rn*22;
 txt('설정',W/2,y0-(PORT?44:40),PORT?34:36,'#fff',null,8,'#2b1d1a');
 const tg=k=>{opt[k]=opt[k]?0:1;applyOpt();save();};
 const cy=(k,d)=>{opt[k]=(opt[k]+d+(k==='ps'?4:3))%(k==='ps'?4:3);applyOpt();save();};
@@ -57,7 +58,8 @@ drawBtn(bx,y0+st,bw,bh,'효과음  '+(opt.sfx?'ON':'OFF'),()=>{tg('sfx');},{size
 drawBtn(bx,y0+st*2,bw,bh,'진동  '+vs,()=>{tg('vib');},{size:22,lr:()=>{tg('vib');}});
 drawBtn(bx,y0+st*3,bw,bh,'버튼 크기  ◀ '+PSN[opt.ps]+' ▶',()=>{cy('ps',1);},{size:22,lr:d=>{cy('ps',d);}});
 drawBtn(bx,y0+st*4,bw,bh,'버튼 투명도  ◀ '+PAN[opt.pa]+' ▶',()=>{cy('pa',1);},{size:22,lr:d=>{cy('pa',d);}});
-drawBtn(bx,y0+st*5,bw,bh,'닫기',()=>{showSet=false;foc=0;},{size:22});
+if(rn)drawBtn(bx,y0+st*5,bw,bh,'화면 회전  '+(DPRotate.on?'ON':'OFF'),DPRotate.toggle,{size:22,lr:DPRotate.toggle});
+drawBtn(bx,y0+st*(5+rn),bw,bh,'닫기',()=>{showSet=false;foc=0;},{size:22});
 }
 function drawHelp(){
 dimmer(0.8);
